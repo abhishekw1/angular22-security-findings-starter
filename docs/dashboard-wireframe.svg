@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Security Findings Dashboard wireframe</title>
+  <desc id="desc">Desktop and mobile layout intent for the candidate assignment.</desc>
+  <defs>
+    <style>
+      .bg{fill:#020617}.surface{fill:#0f172a;stroke:#334155;stroke-width:2}.raised{fill:#1e293b}
+      .ink{fill:#f1f5f9;font-family:Arial,sans-serif}.muted{fill:#94a3b8;font-family:Arial,sans-serif}
+      .accent{fill:#22d3ee}.line{stroke:#475569;stroke-width:2}.critical{fill:#f43f5e}
+      .high{fill:#fb923c}.medium{fill:#fcd34d}.low{fill:#34d399}
+    </style>
+  </defs>
+  <rect class="bg" width="1400" height="900"/>
+  <text class="ink" x="55" y="55" font-size="26" font-weight="700">Desktop intent - 1440px</text>
+  <rect class="surface" x="50" y="80" width="925" height="760" rx="18"/>
+  <rect class="raised" x="75" y="105" width="875" height="70" rx="12"/>
+  <text class="muted" x="98" y="132" font-size="13" font-weight="700">SECURITY OPERATIONS</text>
+  <text class="ink" x="98" y="160" font-size="24" font-weight="700">Security Findings Dashboard</text>
+  <rect class="surface" x="75" y="195" width="875" height="110" rx="12"/>
+  <text class="ink" x="95" y="222" font-size="17" font-weight="700">Filters</text>
+  <rect class="raised" x="95" y="240" width="190" height="42" rx="8"/>
+  <rect class="raised" x="300" y="240" width="190" height="42" rx="8"/>
+  <rect class="raised" x="505" y="240" width="190" height="42" rx="8"/>
+  <rect class="raised" x="710" y="240" width="215" height="42" rx="8"/>
+  <text class="muted" x="112" y="267" font-size="13">Search title</text>
+  <text class="muted" x="317" y="267" font-size="13">Severity</text>
+  <text class="muted" x="522" y="267" font-size="13">Status</text>
+  <text class="muted" x="727" y="267" font-size="13">Sort</text>
+  <rect class="surface" x="75" y="325" width="875" height="225" rx="12"/>
+  <text class="ink" x="95" y="353" font-size="17" font-weight="700">Findings by severity</text>
+  <line class="line" x1="120" y1="505" x2="910" y2="505"/>
+  <rect class="critical" x="165" y="385" width="115" height="120" rx="7"/>
+  <rect class="high" x="350" y="410" width="115" height="95" rx="7"/>
+  <rect class="medium" x="535" y="435" width="115" height="70" rx="7"/>
+  <rect class="low" x="720" y="458" width="115" height="47" rx="7"/>
+  <rect class="surface" x="75" y="570" width="570" height="245" rx="12"/>
+  <rect class="surface" x="665" y="570" width="285" height="245" rx="12"/>
+  <text class="ink" x="95" y="600" font-size="17" font-weight="700">Findings list</text>
+  <text class="ink" x="685" y="600" font-size="17" font-weight="700">Finding details</text>
+  <line class="line" x1="95" y1="625" x2="625" y2="625"/>
+  <line class="line" x1="95" y1="680" x2="625" y2="680"/>
+  <line class="line" x1="95" y1="735" x2="625" y2="735"/>
+  <rect class="raised" x="690" y="625" width="235" height="155" rx="9"/>
+  <text class="ink" x="1030" y="55" font-size="26" font-weight="700">Mobile intent - 360px</text>
+  <rect class="surface" x="1030" y="80" width="320" height="760" rx="24"/>
+  <rect class="raised" x="1048" y="102" width="284" height="74" rx="12"/>
+  <text class="ink" x="1064" y="132" font-size="17" font-weight="700">Security Findings</text>
+  <text class="muted" x="1064" y="156" font-size="12">Live stream: connected</text>
+  <rect class="surface" x="1048" y="192" width="284" height="200" rx="12"/>
+  <text class="ink" x="1064" y="220" font-size="16" font-weight="700">Filters</text>
+  <rect class="raised" x="1064" y="238" width="252" height="40" rx="8"/>
+  <rect class="raised" x="1064" y="290" width="252" height="40" rx="8"/>
+  <rect class="raised" x="1064" y="342" width="252" height="40" rx="8"/>
+  <rect class="surface" x="1048" y="410" width="284" height="185" rx="12"/>
+  <text class="ink" x="1064" y="438" font-size="16" font-weight="700">Severity chart</text>
+  <rect class="critical" x="1072" y="475" width="42" height="85" rx="5"/>
+  <rect class="high" x="1134" y="495" width="42" height="65" rx="5"/>
+  <rect class="medium" x="1196" y="515" width="42" height="45" rx="5"/>
+  <rect class="low" x="1258" y="532" width="42" height="28" rx="5"/>
+  <rect class="surface" x="1048" y="613" width="284" height="205" rx="12"/>
+  <text class="ink" x="1064" y="642" font-size="16" font-weight="700">Findings list</text>
+  <line class="line" x1="1064" y1="664" x2="1316" y2="664"/>
+  <line class="line" x1="1064" y1="712" x2="1316" y2="712"/>
+  <line class="line" x1="1064" y1="760" x2="1316" y2="760"/>
+  <text class="muted" x="50" y="875" font-size="14">Intent only: preserve hierarchy, keyboard access, responsive reflow, and required states. Pixel-perfect reproduction is not required.</text>
+</svg>
