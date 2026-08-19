@@ -1,0 +1,16 @@
+<div class="w-full">
+  <label [for]="label()" class="sr-only">{{ label() }}</label>
+  <select
+    [id]="label()"
+    aria-required="true"
+    class="w-full rounded-lg bg-slate-800 px-4 py-3 text-lg appearance-none text-slate-400"
+    [attr.aria-label]="label()"
+    (change)="onSelectionChange($event)"
+    #select
+  >
+    <option class="bg-slate-800 text-slate-400" disabled selected >{{ label() }}</option>
+    @for (opt of options(); track opt) {
+      <option class="bg-slate-800 text-slate-400" [value]="opt.value">{{ opt.label }}</option>
+    }
+  </select>
+</div>

@@ -1,0 +1,42 @@
+<header
+  class="flex! items-start justify-between gap-4 bg-slate-800 rounded-lg px-6 py-4"
+  aria-labelledby="dashboard-title"
+>
+  <div class="flex flex-col gap-1">
+    <p class="text-sm font-semibold uppercase tracking-wider text-slate-400">Security Operations</p>
+
+    <h2 id="dashboard-title" class="text-3xl font-semibold text-slate-100">
+      Security Findings Dashboard
+    </h2>
+  </div>
+
+  <div
+    class="flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium"
+    [class]="
+      streamStatus() === 'connected'
+        ? 'bg-emerald-500/10 text-emerald-400'
+        : streamStatus() === 'reconnecting'
+          ? 'bg-amber-500/10 text-amber-400'
+          : streamStatus() === 'error'
+            ? 'bg-red-500/10 text-red-400'
+            : 'bg-slate-500/10 text-slate-400'
+    "
+    role="status"
+    [attr.title]="streamStatus() === 'error' ? streamErrorMessage() : null"
+  >
+    <span
+      class="h-2 w-2 rounded-full"
+      [class]="
+        streamStatus() === 'connected'
+          ? 'bg-emerald-400'
+          : streamStatus() === 'reconnecting'
+            ? 'bg-amber-400 animate-pulse'
+            : streamStatus() === 'error'
+              ? 'bg-red-400'
+              : 'bg-slate-500'
+      "
+      aria-hidden="true"
+    ></span>
+    {{ statusLabel() }}
+  </div>
+</header>
