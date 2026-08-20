@@ -47,11 +47,7 @@ export class App {
     const sortOption = this.store.filterBySort();
     return !(term || severityFilter || statusFilter || sortOption);
   });
-  constructor() {
-    effect(() => {
-      console.log(this.store.loadError());
-    });
-  }
+  constructor() {}
   searchInputChange(title: string) {
     this.store.updateTitleFilter(title);
   }
