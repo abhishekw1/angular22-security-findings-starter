@@ -1,25 +1,98 @@
-<main class="min-h-screen bg-slate-950 px-6 py-12 text-slate-100">
-  <section class="mx-auto max-w-4xl rounded-xl border border-slate-800 bg-slate-900 p-8">
-    <p class="text-sm font-semibold uppercase tracking-wider text-cyan-400">Angular 22 assessment starter</p>
-    <h1 class="mt-3 text-3xl font-semibold">Security Findings Dashboard</h1>
-    <p class="mt-4 max-w-2xl text-slate-300">
-      The environment, mock contracts, deterministic data source, Tailwind, Storybook, testing,
-      linting, and CI are ready. Implement the candidate brief without changing pinned framework
-      versions.
-    </p>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2">
-      <article class="rounded-xl bg-slate-800 p-5">
-        <h2 class="font-semibold text-slate-100">Start here</h2>
-        <p class="mt-2 text-sm text-slate-300">
-          Read README.md and inspect the deterministic mock service in src/app/core.
-        </p>
-      </article>
-      <article class="rounded-xl bg-slate-800 p-5">
-        <h2 class="font-semibold text-slate-100">Before submission</h2>
-        <p class="mt-2 text-sm text-slate-300">
-          Complete the required notes and open a pull request into main.
-        </p>
-      </article>
+@if (!store.isLoading()) {
+<div class="flex flex-col gap-4 bg-slate-900 border-3 border-slate-700 rounded-xl p-6 w-[95%] mx-auto my-6">
+  <app-header [streamStatus]="store.streamStatus()" [streamErrorMessage]="store.streamErrorMessgae()"></app-header>
+  <section class="flex gap-4 flex-col">
+    <app-card>
+      <div class="flex justify-between">
+        <h3 class="text-white font-bold text-xl">Filters</h3>
+        <button type="button"
+          class="bg-amber-50 text-black p-2 rounded-md font-medium cursor-pointer transition-transform duration-150 ease-out hover:scale-105 hover:shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+          (click)="clearFilters()" [disabled]="isFiltersEmpty()" [attr.aria-disabled]="isFiltersEmpty()"
+          aria-label="Clear all active filters">
+          Clear Filters
+        </button>
+      </div>
+      <div class="flex flex-col gap-4 md:flex-row">
+        <app-search-input (searchChange)="searchInputChange($event)"
+          [clearSelection]="isFiltersEmpty()"></app-search-input>
+        <app-select-input label="Severity" [options]="severityOptions()" [clearSelection]="isFiltersEmpty()"
+          (selectedOption)="selectedOption($event, 'Severity')"></app-select-input>
+        <app-select-input label="Status" [options]="findingStatusOptions()" [clearSelection]="isFiltersEmpty()"
+          (selectedOption)="selectedOption($event, 'Status')"></app-select-input>
+        <app-select-input label="Sort" [options]="sortOptions()" [clearSelection]="isFiltersEmpty()"
+          (selectedOption)="selectedOption($event, 'Sort')"></app-select-input>
+      </div>
+    </app-card>
+    <app-card>
+      <h3 class="text-white font-bold text-xl">Findings by severity</h3>
+      <app-chart [data]="chartData()" (severitySelected)="severitySelected($event)"></app-chart>
+    </app-card>
+    <div class="w-full flex gap-4 md:flex-row max-md:flex-col">
+      <app-card class="w-full md:w-[70%]">
+        <h3 class="text-white font-bold text-xl">Findings List</h3>
+        <app-list [findingsArray]="filteredFindings()" (selectedFindingsEmitter)="onSelection($event)"></app-list>
+      </app-card>
+      <app-card class="w-full md:w-[30%]">
+        <h3 class="text-white font-bold text-xl">Finding details</h3>
+        <app-details [finding]="selectedFindings"></app-details>
+      </app-card>
     </div>
   </section>
-</main>
+</div>
+} @else {
+<div class="flex flex-col gap-4 bg-slate-900 border-3 border-slate-700 rounded-xl p-6 w-[95%] mx-auto my-6">
+  <header class="flex! items-start justify-between gap-4 bg-slate-800 rounded-lg px-6 py-4 animate-pulse"
+    aria-label="Loading dashboard header" role="status">
+    <div class="flex flex-col gap-2">
+      <div class="h-3 w-36 rounded bg-slate-700"></div>
+      <div class="h-8 w-72 rounded bg-slate-700"></div>
+    </div>
+
+    <div class="h-7 w-24 rounded-full bg-slate-700"></div>
+  </header>
+  <section class="flex gap-4 flex-col animate-pulse" role="status" aria-label="Loading dashboard">
+    <!-- Filters skeleton -->
+    <app-card>
+      <div class="flex justify-between">
+        <div class="h-6 w-20 rounded-md bg-slate-700"></div>
+        <div class="h-10 w-32 rounded-md bg-slate-700"></div>
+      </div>
+      <div class="flex flex-col gap-4 md:flex-row mt-4">
+        <div class="h-12 w-full rounded-lg bg-slate-700"></div>
+        <div class="h-12 w-full rounded-lg bg-slate-700"></div>
+        <div class="h-12 w-full rounded-lg bg-slate-700"></div>
+        <div class="h-12 w-full rounded-lg bg-slate-700"></div>
+      </div>
+    </app-card>
+
+    <!-- Chart skeleton -->
+    <app-card>
+      <div class="h-6 w-48 rounded-md bg-slate-700"></div>
+      <div class="h-64 w-full rounded-lg bg-slate-700 mt-4"></div>
+    </app-card>
+
+    <!-- Findings list + details skeleton -->
+    <div class="w-full flex flex-col gap-4 md:flex-row">
+      <app-card class="w-full md:w-[70%]">
+        <div class="h-6 w-36 rounded-md bg-slate-700"></div>
+        <div class="flex flex-col gap-3 mt-4">
+          @for (item of skeletonRows; track $index) {
+          <div class="h-14 w-full rounded-lg bg-slate-700"></div>
+          }
+        </div>
+      </app-card>
+      <app-card class="w-full md:w-[30%]">
+        <div class="h-6 w-32 rounded-md bg-slate-700"></div>
+        <div class="flex flex-col gap-3 mt-4">
+          <div class="h-4 w-full rounded bg-slate-700"></div>
+          <div class="h-4 w-5/6 rounded bg-slate-700"></div>
+          <div class="h-4 w-2/3 rounded bg-slate-700"></div>
+          <div class="h-4 w-full rounded bg-slate-700"></div>
+        </div>
+      </app-card>
+    </div>
+  </section>
+</div>
+}
+
+<app-error-snackbar [error]="store.loadError()"></app-error-snackbar>

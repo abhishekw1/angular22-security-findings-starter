@@ -1,0 +1,15 @@
+<div>
+  <label for="search-title" class="sr-only"> Search findings by title </label>
+
+  <input
+    id="search-title"
+    name="searchTitle"
+    type="search"
+    placeholder="Search title"
+    aria-label="Search findings by title"
+    autocomplete="off"
+    class="w-full rounded-lg bg-slate-800 px-4 py-3 text-lg text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+    (input)="onInput($event)"
+    #sInput
+  />
+</div>
