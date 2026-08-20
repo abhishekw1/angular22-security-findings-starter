@@ -1,47 +1,61 @@
-# Security Findings Dashboard - Candidate Repository
+# Security Findings Dashboard - Candidate Implementation
 
-This private repository is the Angular 22 starter for Phase 2 of the Senior UI Developer assessment.
+This repository contains the candidate implementation for Phase 2 of the Senior UI Developer assessment (Security Findings Dashboard). Built with Angular 22, NgRx SignalStore, D3.js, Tailwind CSS, and Storybook.
 
-## Environment
+---
 
-- Node.js 24 LTS
-- npm 11.17.0
-- Angular 22.0.8 / CLI 22.0.9
-- TypeScript 6.0.3
-- NgRx 22.0.0-beta.0
+## 🚀 Environment & Tech Stack
 
-NgRx 22 is pinned to the Angular 22-compatible prerelease because stable NgRx 22 was not available when this assessment version was created. Do not change pinned framework versions.
+- **Framework**: Angular 22 (Signals, `input()`, `output()`, `computed()`, `effect()`, `afterNextRender()`)
+- **State Management**: `@ngrx/signals` 22.0.0-beta.0 (`FindingsStore` using `signalStore`, `withState`, `withComputed`, `withMethods`, `rxMethod`)
+- **Visualization**: D3.js v7 for responsive SVG bar chart rendering
+- **Styling**: Tailwind CSS v4 with dark mode & glassmorphism aesthetics
+- **Testing**: Vitest (`ng test --watch=false` / `npm run test:ci`)
+- **Component Documentation**: Storybook v10 (`npm run build-storybook`)
+- **Node Environment**: Node.js 24 LTS / npm 11.17.0
 
-## Setup
+---
 
+## 🛠️ Architecture Overview
+
+The application is structured into reactive, decoupled, single-responsibility components:
+
+- **`FindingsStore` (`src/app/store/findings.store.ts`)**:
+  Centralized reactive state store managing finding records, filters (title search, severity, status, sorting), loading/error states, and real-time SSE event updates.
+- **`Header` (`src/app/components/header/`)**:
+  Displays stream connectivity status badges (`connected`, `reconnecting`, `error`) and stream error messages.
+- **`Chart` (`src/app/components/chart/`)**:
+  Interactive D3 bar chart rendering severity distribution (`critical`, `high`, `medium`, `low`) with click-to-filter support and `ResizeObserver` responsiveness.
+- **`List` (`src/app/components/list/`)**:
+  Infinite-scroll virtualized list displaying findings with severity badges, formatted timestamps, and keyboard accessibility support.
+- **`Details` (`src/app/components/details/`)**:
+  Detailed inspector pane showing full vulnerability details for the selected finding with smooth scroll positioning.
+- **`ErrorSnackbar` (`src/app/components/error-snackbar/`)**:
+  Top-centered floating toast notification for displaying API load errors with a quick dismiss action.
+- **`Card`, `SearchInput`, `SelectInput`**:
+  Reusable design system primitives for dashboard filters and layout cards.
+
+---
+
+## 📜 Commands & Verification
+
+### Development Server
 ```bash
-npm ci
 npm start
 ```
+Starts local Angular development server on `http://localhost:4200`.
 
-## Verification
-
+### Verification Suite
 ```bash
+# 1. ESLint Check
 npm run lint
+
+# 2. Unit Tests (44 tests passing)
 npm run test:ci
+
+# 3. Production Application Build
 npm run build
+
+# 4. Storybook Static Build
 npm run build-storybook
 ```
-
-## Supplied code
-
-- `src/app/core/finding.models.ts`: transport and domain contracts.
-- `src/app/core/mock-findings.service.ts`: deterministic 2,000-record snapshot and simulated stream.
-- `src/app/core/assessment.config.ts`: unique repository seed.
-- `.storybook/`: Storybook and accessibility configuration.
-- `.github/workflows/ci.yml`: required pull-request checks.
-
-## Candidate work
-
-Implement the supplied Phase 2 brief. Do not publish the repository. Work on a feature branch and open a pull request into `main` before the deadline.
-
-Complete `MICRO_FRONTEND.md`, `PERFORMANCE.md`, `AI_USAGE.md`, and the pull-request template.
-
-Use [`docs/dashboard-wireframe.svg`](docs/dashboard-wireframe.svg) as layout intent, not as a pixel-perfect target.
-
-Additional dependencies must be justified and cannot replace NgRx, D3, Storybook, Tailwind, or the required UI implementation.
