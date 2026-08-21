@@ -6,26 +6,109 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "angular22-security-findings-starter": {
+    "shared": {
+      "projectType": "library",
+      "root": "projects/shared",
+      "sourceRoot": "projects/shared/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/shared/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/shared/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/shared/tsconfig.spec.json"
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
+          "options": {
+            "configDir": "projects/shared/.storybook",
+            "browserTarget": "shared:build",
+            "compodoc": false,
+            "port": 6006,
+            "styles": [
+              "projects/dashboard/src/styles.css"
+            ]
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "configDir": "projects/shared/.storybook",
+            "browserTarget": "shared:build",
+            "compodoc": false,
+            "outputDir": "dist/storybook/shared",
+            "styles": [
+              "projects/dashboard/src/styles.css"
+            ]
+          }
+        }
+      }
+    },
+    "dashboard": {
       "projectType": "application",
       "schematics": {},
-      "root": "",
-      "sourceRoot": "src",
+      "root": "projects/dashboard",
+      "sourceRoot": "projects/dashboard/src",
       "prefix": "app",
       "architect": {
         "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "cacheExternalArtifacts": true
+          },
+          "configurations": {
+            "production": {
+              "target": "dashboard:esbuild:production"
+            },
+            "development": {
+              "target": "dashboard:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "dashboard:serve-original:development",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        },
+        "esbuild": {
           "builder": "@angular/build:application",
           "options": {
-            "browser": "src/main.ts",
-            "tsConfig": "tsconfig.app.json",
+            "browser": "projects/dashboard/src/main.ts",
+            "tsConfig": "projects/dashboard/tsconfig.app.json",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "projects/dashboard/public"
               }
             ],
             "styles": [
-              "src/styles.css"
+              "projects/dashboard/src/styles.css"
+            ],
+            "polyfills": [
+              "es-module-shims"
             ]
           },
           "configurations": {
@@ -52,48 +135,211 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve": {
+        "serve-original": {
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "angular22-security-findings-starter:build:production"
+              "buildTarget": "dashboard:esbuild:production"
             },
             "development": {
-              "buildTarget": "angular22-security-findings-starter:build:development"
+              "buildTarget": "dashboard:esbuild:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4200
+          }
+        }
+      }
+    },
+    "findings": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/findings",
+      "sourceRoot": "projects/findings/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "cacheExternalArtifacts": true
+          },
+          "configurations": {
+            "production": {
+              "target": "findings:esbuild:production"
+            },
+            "development": {
+              "target": "findings:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "findings:serve-original:development",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"
         },
-        "lint": {
-          "builder": "@angular-eslint/builder:lint",
+        "esbuild": {
+          "builder": "@angular/build:application",
           "options": {
-            "lintFilePatterns": [
-              "src/**/*.ts",
-              "src/**/*.html"
+            "browser": "projects/findings/src/main.ts",
+            "tsConfig": "projects/findings/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/findings/public"
+              }
+            ],
+            "styles": [
+              "projects/findings/src/styles.css"
+            ],
+            "polyfills": [
+              "es-module-shims"
             ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "findings:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "findings:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4202
+          }
+        }
+      }
+    },
+    "analytics": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/analytics",
+      "sourceRoot": "projects/analytics/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "cacheExternalArtifacts": true
+          },
+          "configurations": {
+            "production": {
+              "target": "analytics:esbuild:production"
+            },
+            "development": {
+              "target": "analytics:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "analytics:serve-original:development",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0
           }
         },
-        "storybook": {
-          "builder": "@storybook/angular:start-storybook",
-          "options": {
-            "configDir": ".storybook",
-            "browserTarget": "angular22-security-findings-starter:build",
-            "tsConfig": "tsconfig.app.json",
-            "compodoc": false,
-            "port": 6006
-          }
+        "test": {
+          "builder": "@angular/build:unit-test"
         },
-        "build-storybook": {
-          "builder": "@storybook/angular:build-storybook",
+        "esbuild": {
+          "builder": "@angular/build:application",
           "options": {
-            "configDir": ".storybook",
-            "browserTarget": "angular22-security-findings-starter:build",
-            "tsConfig": "tsconfig.app.json",
-            "compodoc": false,
-            "outputDir": "storybook-static"
+            "browser": "projects/analytics/src/main.ts",
+            "tsConfig": "projects/analytics/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/analytics/public"
+              }
+            ],
+            "styles": [
+              "projects/analytics/src/styles.css"
+            ],
+            "polyfills": [
+              "es-module-shims"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "analytics:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "analytics:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4201
           }
         }
       }

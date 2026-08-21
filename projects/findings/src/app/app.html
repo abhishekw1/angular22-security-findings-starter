@@ -1,0 +1,10 @@
+<div class="w-full flex gap-4 md:flex-row max-md:flex-col">
+  <app-card class="w-full md:w-[70%]">
+    <h3 class="text-white font-bold text-xl">Findings List</h3>
+    <app-list [findingsArray]="filteredFindings()" (selectedFindingsEmitter)="onSelection($event)"></app-list>
+  </app-card>
+  <app-card class="w-full md:w-[30%]">
+    <h3 class="text-white font-bold text-xl">Finding details</h3>
+    <app-details [finding]="selectedFindings"></app-details>
+  </app-card>
+</div>
