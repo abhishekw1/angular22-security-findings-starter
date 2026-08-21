@@ -1,61 +1,96 @@
-# Security Findings Dashboard - Candidate Implementation
+# Security Findings Dashboard - Micro-frontend Architecture
 
-This repository contains the candidate implementation for Phase 2 of the Senior UI Developer assessment (Security Findings Dashboard). Built with Angular 22, NgRx SignalStore, D3.js, Tailwind CSS, and Storybook.
+This repository contains the completed Micro-frontend (MFE) implementation for the Security Findings Dashboard built with **Angular 22**, **@angular-architects/native-federation**, **@ngrx/signals**, **D3.js**, **Tailwind CSS v4**, and **Storybook v10**.
 
 ---
 
-## 🚀 Environment & Tech Stack
+## 🚀 Micro-frontend (MFE) Architecture
 
-- **Framework**: Angular 22 (Signals, `input()`, `output()`, `computed()`, `effect()`, `afterNextRender()`)
-- **State Management**: `@ngrx/signals` 22.0.0-beta.0 (`FindingsStore` using `signalStore`, `withState`, `withComputed`, `withMethods`, `rxMethod`)
+The application uses **Native Federation** to split functionality into independently buildable, deployable, and scalable projects:
+
+```
+angular22-security-findings-starter/
+├── projects/
+│   ├── dashboard/          # Host / Shell Container (Port 4200)
+│   ├── analytics/          # Remote MFE: D3 Severity Chart (Port 4201)
+│   ├── findings/           # Remote MFE: Findings List & Details (Port 4202)
+│   └── shared/             # Shared Component Library & DashboardStore (@shared)
+```
+
+### 1. Host / Shell Application (`projects/dashboard`)
+- Serves as the main entry portal (`http://localhost:4200`).
+- Houses the filter bar (`app-header`, `app-search-input`, `app-select-input`).
+- Dynamically loads remotes at runtime via `loadRemoteModule()` from `@angular-architects/native-federation`:
+  - `analytics` exposed component from `http://localhost:4201/remoteEntry.mjs`
+  - `findings` exposed component from `http://localhost:4202/remoteEntry.mjs`
+
+### 2. Analytics Remote MFE (`projects/analytics`)
+- Runs independently on `http://localhost:4201`.
+- Exposes `./Component` via `federation.config.mjs`.
+- Renders the interactive D3.js severity distribution bar chart with click-to-filter support.
+
+### 3. Findings Remote MFE (`projects/findings`)
+- Runs independently on `http://localhost:4202`.
+- Exposes `./Component` via `federation.config.mjs`.
+- Renders the virtualized findings list and detailed vulnerability inspection view.
+
+### 4. Shared UI & State Library (`projects/shared`)
+- Imported in projects as `@shared`.
+- Contains reusable UI primitives: `Header`, `ErrorSnackbar`, `Card`, `List`, `Details`, `SearchInput`, `SelectInput`.
+- Houses the centralized `DashboardStore` (`projects/shared/src/lib/store/dashboard.store.ts`) for cross-MFE reactive state synchronization.
+
+---
+
+## 🛠️ Tech Stack & Dependencies
+
+- **Framework**: Angular 22 (Signals, `input()`, `output()`, `computed()`, `effect()`, `viewChild()`)
+- **Micro-frontend Architecture**: `@angular-architects/native-federation` v22
+- **State Management**: `@ngrx/signals` 22 (`DashboardStore` with `withState`, `withComputed`, `withMethods`)
 - **Visualization**: D3.js v7 for responsive SVG bar chart rendering
 - **Styling**: Tailwind CSS v4 with dark mode & glassmorphism aesthetics
-- **Testing**: Vitest (`ng test --watch=false` / `npm run test:ci`)
-- **Component Documentation**: Storybook v10 (`npm run build-storybook`)
-- **Node Environment**: Node.js 24 LTS / npm 11.17.0
+- **Documentation**: Storybook v10 (`ng run shared:storybook`)
+- **Unit Testing**: Vitest & `@angular/build:unit-test`
 
 ---
 
-## 🛠️ Architecture Overview
+## 📜 Development & Running Commands
 
-The application is structured into reactive, decoupled, single-responsibility components:
+### 1. Run Micro-frontend Remotes & Shell
+To run the full micro-frontend setup locally:
 
-- **`FindingsStore` (`src/app/store/findings.store.ts`)**:
-  Centralized reactive state store managing finding records, filters (title search, severity, status, sorting), loading/error states, and real-time SSE event updates.
-- **`Header` (`src/app/components/header/`)**:
-  Displays stream connectivity status badges (`connected`, `reconnecting`, `error`) and stream error messages.
-- **`Chart` (`src/app/components/chart/`)**:
-  Interactive D3 bar chart rendering severity distribution (`critical`, `high`, `medium`, `low`) with click-to-filter support and `ResizeObserver` responsiveness.
-- **`List` (`src/app/components/list/`)**:
-  Infinite-scroll virtualized list displaying findings with severity badges, formatted timestamps, and keyboard accessibility support.
-- **`Details` (`src/app/components/details/`)**:
-  Detailed inspector pane showing full vulnerability details for the selected finding with smooth scroll positioning.
-- **`ErrorSnackbar` (`src/app/components/error-snackbar/`)**:
-  Top-centered floating toast notification for displaying API load errors with a quick dismiss action.
-- **`Card`, `SearchInput`, `SelectInput`**:
-  Reusable design system primitives for dashboard filters and layout cards.
-
----
-
-## 📜 Commands & Verification
-
-### Development Server
 ```bash
-npm start
+# Terminal 1: Start Analytics Remote (Port 4201)
+npm run start:analytics
+
+# Terminal 2: Start Findings Remote (Port 4202)
+npm run start:findings
+
+# Terminal 3: Start Dashboard Shell (Port 4200)
+ng serve dashboard
 ```
-Starts local Angular development server on `http://localhost:4200`.
 
-### Verification Suite
+*(Or run `npm run start-all` to start analytics and findings remotes concurrently).*
+
+### 2. Storybook Documentation
+To launch Storybook for the shared UI component library:
+
 ```bash
-# 1. ESLint Check
+npm run storybook
+```
+Runs Storybook on `http://localhost:6006`.
+
+### 3. Build & Test Commands
+
+```bash
+# Run unit tests across projects
+npm test
+
+# Lint projects
 npm run lint
 
-# 2. Unit Tests (44 tests passing)
-npm run test:ci
+# Build remotes
+npm run build-all
 
-# 3. Production Application Build
-npm run build
-
-# 4. Storybook Static Build
-npm run build-storybook
+# Build dashboard shell
+ng build dashboard
 ```
